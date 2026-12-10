@@ -1,0 +1,31 @@
+# Revisión de cada pull request a main (estándar PR.DEV, fase 7).
+# El trabajo se llama "checks": es el que el ruleset exige para poder unir el PR.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # npm ci instala exactamente lo de package-lock.json.
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      # --if-present: los proyectos sin pruebas no fallan aquí.
+      - run: npm test --if-present
+      - run: npm run build
