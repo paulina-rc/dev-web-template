@@ -1,0 +1,31 @@
+# Evita que el plan gratuito de Supabase pause la base por inactividad (perfil Vite + Supabase).
+# Si aplica. Para activarlo:
+#   1. Crear la función pública ping() en Supabase (supabase/03_public_functions.sql).
+#   2. Settings → Secrets → Actions: SUPABASE_URL (sin / final) y SUPABASE_ANON_KEY.
+#   3. Settings → Variables → Actions: KEEP_ALIVE = true.
+# Sin la variable, el trabajo se salta y no falla.
+name: Keep Supabase alive
+
+on:
+  schedule:
+    # Lunes y jueves a las 15:00 UTC (9:00 en Costa Rica).
+    - cron: '0 15 * * 1,4'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    if: ${{ vars.KEEP_ALIVE == 'true' && !github.event.repository.is_template }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call ping()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          curl --fail --silent --show-error --max-time 30 \
+            -X POST "$SUPABASE_URL/rest/v1/rpc/ping" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{}'
