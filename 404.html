@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Quitar noindex solo si el sitio es público. -->
+    <meta name="robots" content="noindex" />
+    <title>Página no encontrada · [Nombre del sitio]</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        font-family: system-ui, sans-serif;
+        color: #1a1a1a;
+        text-align: center;
+      }
+      main {
+        max-width: 32rem;
+      }
+      a {
+        display: inline-block;
+        min-height: 44px;
+        line-height: 44px;
+        padding: 0 20px;
+        border-radius: 8px;
+        background: #0d3996;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a:focus-visible {
+        outline: 3px solid #fbb92a;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- [logo del sitio en SVG con alt] -->
+      <h1>Esta página no existe</h1>
+      <p>
+        Revise que la dirección esté completa. Si llegó desde un código QR o un enlace, pida ayuda a
+        quien se lo dio.
+      </p>
+      <!-- %BASE_URL% lo cambia Vite por la base del sitio (BASE_PATH) al compilar. -->
+      <a href="%BASE_URL%">Ir al inicio</a>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+# Sistema privado: ningún buscador lo indexa.
+# Sitio público: reemplazar por
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://[dominio]/sitemap.xml
+User-agent: *
+Disallow: /
