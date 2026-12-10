@@ -1,0 +1,24 @@
+# Dependencias y compilación
+node_modules/
+dist/
+
+# Variables de entorno: nunca se suben. Solo .env.example.
+.env
+.env.*
+!.env.example
+
+# Respaldos: viven fuera del repositorio (docs/respaldos.md).
+backup_*/
+*.sql.gz
+*.dump
+
+# Registros y sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor: solo se comparten settings.json y extensions.json.
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
