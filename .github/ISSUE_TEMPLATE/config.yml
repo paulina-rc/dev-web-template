@@ -1,0 +1,6 @@
+# Las fallas de seguridad no se reportan en issues públicos (ver SECURITY.md).
+blank_issues_enabled: false
+contact_links:
+  - name: Falla de seguridad
+    url: https://github.com/paulina-rc/pr-dev-web-template/security/advisories/new
+    about: Reporte privado. No abra un issue público.
